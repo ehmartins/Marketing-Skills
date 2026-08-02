@@ -27,8 +27,7 @@ BAIRROS = [PRINCIPAL] + DATA["bairros"]
 TEL_ATENDIMENTO = "5511976427473"
 TEL_OBRAS = "5511976534803"
 TEL_FINANCEIRO = "5511976535512"
-EMAIL_1 = "siqueira.danielambs@gmail.com"
-EMAIL_2 = "afrancarusso62@gmail.com"
+EMAIL_1 = "afrancarusso62@gmail.com"
 CNPJ = "13.054.789/0001-05"
 
 NAV_LINKS = [
@@ -150,7 +149,6 @@ def footer_html():
             <li>&#128222; (11) 97653-4803 (Obras - Luiz)</li>
             <li>&#128222; (11) 97653-5512 (Financeiro)</li>
             <li>&#9993; {EMAIL_1}</li>
-            <li>&#9993; {EMAIL_2}</li>
           </ul>
         </div>
         <div>
