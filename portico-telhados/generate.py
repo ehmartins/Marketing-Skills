@@ -60,6 +60,14 @@ ICON_PATHS = {
     "seguranca": '<path d="M4 18a8 8 0 0 1 16 0"/><rect x="2" y="18" width="20" height="3" rx="1"/><line x1="12" y1="6" x2="12" y2="10"/>',
     "agilidade": '<path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/>',
     "transparencia": '<path d="M6 2h9l3 3v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+    "whatsapp": '<path d="M3 21l1.5-4.5A8 8 0 1 1 8 20L3 21z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5"/>',
+    "telefone": '<path d="M4 4c0 9 7 16 16 16l2-4-6-2-2 2c-3-1.5-5-3.5-6-6l2-2-2-6z"/>',
+    "email": '<path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/>',
+    "relogio": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    "clipboard": '<path d="M9 4h6v3H9z"/><path d="M7 6h10v14H7z"/><path d="M9 12h6M9 16h6"/>',
+    "chat": '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+    "search": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/>',
+    "broom": '<path d="M13 3 5 19"/><path d="M13 3l6 3-8 5-3 8-4-4z"/>',
 }
 
 
@@ -182,7 +190,7 @@ def header_html(active_path=""):
         <ul>
         {nav_items}
         </ul>
-        <a class="btn btn-primary" href="{wa_link(TEL_ATENDIMENTO, 'Olá! Vim do site da Pórtico Telhados e gostaria de um orçamento.')}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-accent" href="{wa_link(TEL_ATENDIMENTO, 'Olá! Vim do site da Pórtico Telhados e gostaria de um orçamento.')}" target="_blank" rel="noopener">Solicitar Orçamento</a>
       </nav>
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     </div>
@@ -192,6 +200,13 @@ def header_html(active_path=""):
 def footer_html():
     return f"""<footer class="site-footer">
     <div class="container">
+      <div class="footer-top">
+        <a href="/empresa-de-telhados-zona-sul-sp/" class="logo">
+          <span class="logo-mark">PT</span>
+          Pórtico Telhados
+        </a>
+        <p style="margin:0;color:#b9c4cd;font-size:0.9rem">Soluções completas e seguras para o seu telhado</p>
+      </div>
       <div class="footer-grid">
         <div>
           <h5>Pórtico Telhados - Soluções Completas e Seguras</h5>
@@ -306,6 +321,7 @@ def build_home():
       <div class="container hero-grid">
         <div>
           <p class="breadcrumb">Início</p>
+          <p class="eyebrow">Somos a Pórtico Telhados</p>
           <h1>Empresa de Telhados na Zona Sul de SP: Construção e Reforma com Alto Padrão</h1>
           <p class="lead">
             Procurando uma <strong>empresa de telhados na Zona Sul de SP</strong> que entregue segurança,
@@ -348,19 +364,28 @@ def build_home():
         <h3>O que entregamos para o seu projeto no Brooklin e região:</h3>
         <div class="cards">
           <div class="card">
-            <div class="icon-badge">{icon("construcao")}</div>
-            <h4>Construção de Telhados Novos</h4>
-            <p>Projetos do zero com estruturas metálicas ou de madeira, garantindo total estabilidade.</p>
+            <div class="card-media">{icon("construcao")}</div>
+            <div class="card-body">
+              <h4>Construção de Telhados Novos</h4>
+              <p>Projetos do zero com estruturas metálicas ou de madeira, garantindo total estabilidade.</p>
+              <a class="btn btn-outline-accent btn-sm btn-block" href="{wa_orcamento}" target="_blank" rel="noopener">Solicitar Orçamento</a>
+            </div>
           </div>
           <div class="card">
-            <div class="icon-badge">{icon("reforma")}</div>
-            <h4>Reforma Estrutural (a partir de 60m²)</h4>
-            <p>Modernização e adequação técnica de coberturas antigas para condomínios e galpões.</p>
+            <div class="card-media">{icon("reforma")}</div>
+            <div class="card-body">
+              <h4>Reforma Estrutural (a partir de 60m²)</h4>
+              <p>Modernização e adequação técnica de coberturas antigas para condomínios e galpões.</p>
+              <a class="btn btn-outline-accent btn-sm btn-block" href="{wa_orcamento}" target="_blank" rel="noopener">Solicitar Orçamento</a>
+            </div>
           </div>
           <div class="card">
-            <div class="icon-badge">{icon("manta")}</div>
-            <h4>Manta Térmica e Troca de Telhas</h4>
-            <p>Conforto térmico e modernização com telhas cerâmicas, fibrocimento, termoacústicas (sanduíche) e muito mais.</p>
+            <div class="card-media">{icon("manta")}</div>
+            <div class="card-body">
+              <h4>Manta Térmica e Troca de Telhas</h4>
+              <p>Conforto térmico e modernização com telhas cerâmicas, fibrocimento, termoacústicas (sanduíche) e muito mais.</p>
+              <a class="btn btn-outline-accent btn-sm btn-block" href="{wa_orcamento}" target="_blank" rel="noopener">Solicitar Orçamento</a>
+            </div>
           </div>
         </div>
       </div>
@@ -402,6 +427,27 @@ def build_home():
       </div>
     </section>
 
+    <section class="stat-band">
+      <div class="container stat-grid">
+        <div>
+          <div class="stat-number">+40</div>
+          <div class="stat-label">anos de experiência no setor</div>
+        </div>
+        <div>
+          <div class="stat-number">5 anos</div>
+          <div class="stat-label">de garantia estrutural</div>
+        </div>
+        <div>
+          <div class="stat-number">1h</div>
+          <div class="stat-label">para receber a estimativa</div>
+        </div>
+        <div>
+          <div class="stat-number">NR-35</div>
+          <div class="stat-label">equipe própria certificada</div>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="container text-block">
         <div class="section-head left">
@@ -417,15 +463,53 @@ def build_home():
 
     <section class="alt">
       <div class="container">
-        <div class="cta-band">
-          <h2>Pare de adiar a segurança do seu patrimônio. Solicite seu orçamento hoje!</h2>
-          <p>
-            Sua obra precisa de profissionais de verdade. Seja no Brooklin, Vila Mariana ou qualquer
-            bairro da Zona Sul, nossa equipe está pronta para avaliar o seu projeto com rapidez e precisão.
-          </p>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="{wa_orcamento}" target="_blank" rel="noopener">Falar com um Engenheiro no WhatsApp</a>
-            <a class="btn btn-outline" style="border-color:#fff;color:#fff" href="mailto:{EMAIL_1}?subject=Solicitação de orçamento - Telhado">Solicitar Orçamento por E-mail</a>
+        <div class="section-head">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2>Perguntas que síndicos e proprietários mais fazem</h2>
+        </div>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Como funciona o orçamento?</summary>
+            <p>Envie o endereço e a metragem aproximada pelo WhatsApp e nossa equipe faz uma análise via mapeamento, retornando uma estimativa em até 1 hora. Depois, agendamos uma visita técnica para aferir as medidas exatas e fechar o escopo final da obra.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qual a garantia da obra?</summary>
+            <p>5 anos de garantia estrutural para o telhado e 2 anos para calhas e rufos instalados, com emissão de Nota Fiscal em todos os serviços.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quais bairros da Zona Sul vocês atendem?</summary>
+            <p>Atendemos toda a Zona Sul de São Paulo — Brooklin, Vila Mariana, Moema, Santo Amaro e diversos outros bairros da região. Veja a <a href="/areas-atendidas/">lista completa de áreas atendidas</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quais as formas de pagamento?</summary>
+            <p>Pix, transferência bancária e boleto com opções de parcelamento, sempre com cronograma de obra respeitado e transparência institucional total.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="contact-split">
+          <div class="contact-info">
+            <p class="eyebrow">Fale com a gente</p>
+            <h2>Pare de adiar a segurança do seu patrimônio</h2>
+            <p>
+              Sua obra precisa de profissionais de verdade. Seja no Brooklin, Vila Mariana ou qualquer
+              bairro da Zona Sul, nossa equipe está pronta para avaliar o seu projeto com rapidez e precisão.
+            </p>
+            <ul class="contact-info-list">
+              <li><span class="icon-badge icon-badge-sm">{icon("telefone")}</span> (11) 97642-7473 — Atendimento</li>
+              <li><span class="icon-badge icon-badge-sm">{icon("relogio")}</span> Segunda a Sexta, 08h às 18h</li>
+              <li><span class="icon-badge icon-badge-sm">{icon("email")}</span> {EMAIL_1}</li>
+            </ul>
+          </div>
+          <div class="contact-card">
+            <div class="icon-badge">{icon("whatsapp")}</div>
+            <h3>Solicitar Orçamento</h3>
+            <p>Fale agora com nossa equipe pelo WhatsApp e receba uma estimativa rápida, ou envie os detalhes do seu projeto por e-mail.</p>
+            <a class="btn btn-primary btn-block" href="{wa_orcamento}" target="_blank" rel="noopener">Falar com um Engenheiro no WhatsApp</a>
+            <a class="btn btn-outline btn-block" href="mailto:{EMAIL_1}?subject=Solicitação de orçamento - Telhado">Solicitar Orçamento por E-mail</a>
           </div>
         </div>
       </div>
@@ -470,6 +554,7 @@ def build_bairro_page(bairro):
       <div class="container hero-grid">
         <div>
           <p class="breadcrumb"><a href="/empresa-de-telhados-zona-sul-sp/">Início</a> / Reforma de Telhados {prep} {nome}</p>
+          <p class="eyebrow">Reforma de Telhados · {nome}</p>
           <h1>Reforma de Telhados {prep} {nome} e Zona Sul: Segurança e Durabilidade</h1>
           <p class="lead">
             Seu condomínio ou comércio precisa de uma intervenção profissional na cobertura?
@@ -591,6 +676,7 @@ def build_areas_hub():
     <section class="hero">
       <div class="container">
         <p class="breadcrumb"><a href="/empresa-de-telhados-zona-sul-sp/">Início</a> / Áreas Atendidas</p>
+        <p class="eyebrow">Onde atendemos</p>
         <h1>Áreas Atendidas: Construção e Reforma de Telhados em toda a Zona Sul de SP</h1>
         <p class="lead">
           A Pórtico Telhados atua em condomínios, prédios comerciais e residências de alto padrão em
