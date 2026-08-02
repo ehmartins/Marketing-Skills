@@ -49,6 +49,63 @@ def wa_link(numero, mensagem):
     return f"https://wa.me/{numero}?text={quote(mensagem)}"
 
 
+# --------------------------------------------------------------------------
+# Ícones e ilustração (SVG inline — não dependem de fotos/arquivos externos)
+# --------------------------------------------------------------------------
+ICON_PATHS = {
+    "construcao": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "reforma": '<path d="M14.7 6.3a4 4 0 1 1-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2z"/>',
+    "manta": '<path d="M12 3 2 9l10 6 10-6-10-6z"/><path d="M2 15l10 6 10-6"/>',
+    "garantia": '<path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/>',
+    "seguranca": '<path d="M4 18a8 8 0 0 1 16 0"/><rect x="2" y="18" width="20" height="3" rx="1"/><line x1="12" y1="6" x2="12" y2="10"/>',
+    "agilidade": '<path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/>',
+    "transparencia": '<path d="M6 2h9l3 3v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+}
+
+
+def icon(name):
+    return (
+        f'<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON_PATHS[name]}</svg>'
+    )
+
+
+HERO_ILLUSTRATION = """<svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de casa com telhado em reforma">
+      <circle cx="400" cy="70" r="34" style="fill:var(--color-accent);opacity:.12"/>
+      <circle cx="400" cy="70" r="19" style="fill:var(--color-accent);opacity:.35"/>
+      <rect x="0" y="272" width="480" height="48" style="fill:var(--color-border)"/>
+      <rect x="150" y="150" width="190" height="122" rx="4" style="fill:var(--color-primary)"/>
+      <polygon points="130,150 245,64 360,150" style="fill:var(--color-accent)"/>
+      <polygon points="130,150 245,64 245,150" style="fill:var(--color-accent-dark);opacity:.55"/>
+      <line x1="150" y1="150" x2="340" y2="150" style="stroke:var(--color-accent-dark);stroke-width:4"/>
+      <rect x="292" y="82" width="20" height="46" style="fill:var(--color-primary-light)"/>
+      <rect x="292" y="82" width="20" height="10" style="fill:var(--color-primary)"/>
+      <rect x="228" y="206" width="42" height="66" rx="3" style="fill:var(--color-bg-alt)"/>
+      <circle cx="260" cy="240" r="2.5" style="fill:var(--color-accent)"/>
+      <rect x="172" y="178" width="34" height="34" rx="3" style="fill:var(--color-bg-alt)"/>
+      <line x1="189" y1="178" x2="189" y2="212" style="stroke:var(--color-primary);stroke-width:2"/>
+      <line x1="172" y1="195" x2="206" y2="195" style="stroke:var(--color-primary);stroke-width:2"/>
+      <rect x="284" y="178" width="34" height="34" rx="3" style="fill:var(--color-bg-alt)"/>
+      <line x1="301" y1="178" x2="301" y2="212" style="stroke:var(--color-primary);stroke-width:2"/>
+      <line x1="284" y1="195" x2="318" y2="195" style="stroke:var(--color-primary);stroke-width:2"/>
+      <g style="stroke:var(--color-text-muted);stroke-width:3;stroke-linecap:round">
+        <line x1="96" y1="272" x2="122" y2="140"/>
+        <line x1="112" y1="272" x2="138" y2="140"/>
+        <line x1="99" y1="240" x2="126" y2="236"/>
+        <line x1="102" y1="208" x2="129" y2="204"/>
+        <line x1="105" y1="176" x2="132" y2="172"/>
+        <line x1="108" y1="150" x2="135" y2="148"/>
+      </g>
+    </svg>"""
+
+
+def hero_media_html(caption):
+    return (
+        f'<div class="hero-media">{HERO_ILLUSTRATION}'
+        f'<span class="hero-media-caption">{caption}</span></div>'
+    )
+
+
 def head(title, description, canonical_path, schema_json):
     canonical = f"{DOMINIO}{canonical_path}"
     return f"""<meta charset="UTF-8">
@@ -63,7 +120,7 @@ def head(title, description, canonical_path, schema_json):
   <meta property="og:url" content="{canonical}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Pórtico Telhados">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
   <script type="application/ld+json">
 {schema_json}
   </script>"""
@@ -167,7 +224,7 @@ def footer_html():
     </div>
   </footer>
   <a class="whatsapp-float" href="{wa_link(TEL_ATENDIMENTO, 'Olá! Vim do site da Pórtico Telhados e gostaria de um orçamento.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">&#128172;</a>
-  <script src="/assets/js/main.js"></script>"""
+  <script src="../assets/js/main.js"></script>"""
 
 
 def page_shell(head_content, body_content, active_path=""):
@@ -264,7 +321,7 @@ def build_home():
             <span class="badge">Equipe certificada NR-35</span>
           </div>
         </div>
-        <div class="hero-media">Foto de obra da Pórtico Telhados<br>(inserir imagem real)</div>
+        {hero_media_html("Ilustração — substitua pelas fotos reais das obras")}
       </div>
     </section>
 
@@ -286,14 +343,17 @@ def build_home():
         <h3>O que entregamos para o seu projeto no Brooklin e região:</h3>
         <div class="cards">
           <div class="card">
+            <div class="icon-badge">{icon("construcao")}</div>
             <h4>Construção de Telhados Novos</h4>
             <p>Projetos do zero com estruturas metálicas ou de madeira, garantindo total estabilidade.</p>
           </div>
           <div class="card">
+            <div class="icon-badge">{icon("reforma")}</div>
             <h4>Reforma Estrutural (a partir de 60m²)</h4>
             <p>Modernização e adequação técnica de coberturas antigas para condomínios e galpões.</p>
           </div>
           <div class="card">
+            <div class="icon-badge">{icon("manta")}</div>
             <h4>Manta Térmica e Troca de Telhas</h4>
             <p>Conforto térmico e modernização com telhas cerâmicas, fibrocimento, termoacústicas (sanduíche) e muito mais.</p>
           </div>
@@ -314,18 +374,22 @@ def build_home():
         <h3>Nossos Diferenciais Exclusivos</h3>
         <div class="diff-grid">
           <div class="diff-item">
+            <div class="icon-badge icon-badge-sm">{icon("garantia")}</div>
             <strong>Garantia Sólida</strong>
             <p>5 anos de garantia estrutural para o seu telhado e 2 anos para calhas e rufos instalados.</p>
           </div>
           <div class="diff-item">
+            <div class="icon-badge icon-badge-sm">{icon("seguranca")}</div>
             <strong>Segurança Total (NR-35)</strong>
             <p>Equipe própria, certificada para trabalho em altura e equipada com EPIs e ferramentas elétricas modernas.</p>
           </div>
           <div class="diff-item">
+            <div class="icon-badge icon-badge-sm">{icon("agilidade")}</div>
             <strong>Agilidade no Orçamento</strong>
             <p>Envie o endereço e metragem via WhatsApp e receba uma estimativa de custos em até 1 hora (via análise no Google Maps), seguida de visita técnica especializada.</p>
           </div>
           <div class="diff-item">
+            <div class="icon-badge icon-badge-sm">{icon("transparencia")}</div>
             <strong>Transparência Institucional</strong>
             <p>Emissão de Nota Fiscal, cronograma de obra respeitado e opções facilitadas de pagamento (Pix, Transferência e Boleto com parcelamento).</p>
           </div>
@@ -417,7 +481,7 @@ def build_bairro_page(bairro):
             <span class="badge">Atendimento em {nome}</span>
           </div>
         </div>
-        <div class="hero-media">Foto de obra {prep} {nome}<br>(inserir imagem real)</div>
+        {hero_media_html(f"Ilustração — substitua por fotos reais de obras {prep} {nome}")}
       </div>
     </section>
 

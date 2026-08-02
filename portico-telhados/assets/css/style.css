@@ -228,17 +228,56 @@ a {
 }
 
 .hero-media {
-  background: var(--color-bg-alt);
-  border: 1px dashed var(--color-border);
+  background: linear-gradient(180deg, #fff 0%, var(--color-bg-alt) 100%);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero-media svg {
+  width: 100%;
+  height: auto;
+}
+
+.hero-media-caption {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(193, 85, 44, 0.1);
+  color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  text-align: center;
-  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.icon-badge-sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.icon-svg {
+  width: 26px;
+  height: 26px;
+}
+
+.icon-badge-sm .icon-svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* ---------- Sections ---------- */
