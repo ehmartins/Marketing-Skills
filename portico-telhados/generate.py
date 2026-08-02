@@ -253,18 +253,23 @@ def write_page(rel_dir, html):
 # ROOT REDIRECT (/  ->  /empresa-de-telhados-zona-sul-sp/)
 # --------------------------------------------------------------------------
 def build_root_redirect():
-    target = "/empresa-de-telhados-zona-sul-sp/"
+    canonical_target = "/empresa-de-telhados-zona-sul-sp/"
+    # Caminho relativo com nome de arquivo explícito: funciona tanto num
+    # domínio publicado quanto abrindo o index.html direto do computador
+    # (file://), onde caminhos absolutos ("/...") e pastas sem nome de
+    # arquivo não são resolvidos automaticamente pelo navegador.
+    nav_target = "empresa-de-telhados-zona-sul-sp/index.html"
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url={target}">
-  <link rel="canonical" href="{DOMINIO}{target}">
+  <meta http-equiv="refresh" content="0; url={nav_target}">
+  <link rel="canonical" href="{DOMINIO}{canonical_target}">
   <title>Pórtico Telhados | Empresa de Telhados na Zona Sul de SP</title>
-  <script>window.location.replace("{target}");</script>
+  <script>window.location.replace("{nav_target}");</script>
 </head>
 <body>
-  <p>Redirecionando para <a href="{target}">{DOMINIO}{target}</a>...</p>
+  <p>Redirecionando para <a href="{nav_target}">{DOMINIO}{canonical_target}</a>...</p>
 </body>
 </html>
 """
