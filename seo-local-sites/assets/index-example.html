@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ====== META TAGS COM FOCO LOCAL (Regra 2) ====== -->
+  <title>{{SERVICO_PRINCIPAL}} em {{BAIRRO}}, {{CIDADE}} | {{NOME_DO_NEGOCIO}}</title>
+  <meta name="description" content="{{NOME_DO_NEGOCIO}} oferece {{SERVICO_PRINCIPAL}} em {{BAIRRO}}, {{CIDADE}}. {{DIFERENCIAL_CURTO}}. Atendimento {{HORARIO_RESUMIDO}}. Ligue: {{TELEFONE_DISPLAY}}.">
+  <link rel="canonical" href="https://{{DOMINIO}}/">
+  <meta property="og:title" content="{{SERVICO_PRINCIPAL}} em {{BAIRRO}}, {{CIDADE}} | {{NOME_DO_NEGOCIO}}">
+  <meta property="og:description" content="{{NOME_DO_NEGOCIO}} oferece {{SERVICO_PRINCIPAL}} em {{BAIRRO}}, {{CIDADE}}.">
+  <meta property="og:type" content="business.business">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://{{DOMINIO}}/">
+  <meta property="og:image" content="https://{{DOMINIO}}/assets/fachada.jpg">
+
+  <!-- Preconnect antes da fonte, para não atrasar o First Contentful Paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.ico">
+
+  <!-- ====== JSON-LD LocalBusiness (Regra 3) ======
+       Troque "Dentist" pelo subtipo correto do negócio (ver tabela da Regra 3
+       no SKILL.md). Preencha TODOS os campos com dados reais antes de publicar. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "@id": "https://{{DOMINIO}}/#localbusiness",
+    "name": "{{NOME_DO_NEGOCIO}}",
+    "image": "https://{{DOMINIO}}/assets/fachada.jpg",
+    "url": "https://{{DOMINIO}}/",
+    "telephone": "+55{{TELEFONE_DIGITOS}}",
+    "priceRange": "{{FAIXA_DE_PRECO}}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ENDERECO_RUA_NUMERO}}",
+      "addressLocality": "{{CIDADE}}",
+      "addressRegion": "{{ESTADO_SIGLA}}",
+      "postalCode": "{{CEP}}",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": {{LATITUDE}},
+      "longitude": {{LONGITUDE}}
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday"],
+        "opens": "09:00",
+        "closes": "13:00"
+      }
+    ],
+    "areaServed": [
+      {"@type": "City", "name": "{{CIDADE}}"},
+      {"@type": "Place", "name": "{{BAIRRO}}"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">{{NOME_DO_NEGOCIO}}</a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====== HERO: H1 único mencionando cidade/bairro (Regra 4) ====== -->
+    <section class="hero">
+      <h1>{{SERVICO_PRINCIPAL}} em {{BAIRRO}}, {{CIDADE}}</h1>
+      <p class="intro">
+        A {{NOME_DO_NEGOCIO}} atende moradores de {{BAIRRO}} e região de
+        {{CIDADE}} há {{ANOS_DE_MERCADO}} anos, oferecendo
+        {{SERVICO_PRINCIPAL}} com {{DIFERENCIAL_CURTO}}. Atendimento
+        {{HORARIO_RESUMIDO}} — fale com a gente pelo telefone
+        <a href="tel:+55{{TELEFONE_DIGITOS}}">{{TELEFONE_DISPLAY}}</a>.
+      </p>
+      <a class="cta-button" href="contato.html">Agendar / Falar agora</a>
+    </section>
+
+    <section class="services" aria-labelledby="servicos-titulo">
+      <h2 id="servicos-titulo">O que oferecemos em {{BAIRRO}}</h2>
+      <ul class="service-list">
+        <li>
+          <img src="assets/servico-1.webp" alt="{{SERVICO_1}} realizado pela {{NOME_DO_NEGOCIO}} em {{CIDADE}}" loading="lazy" width="400" height="300">
+          <h3>{{SERVICO_1}}</h3>
+          <p>{{SERVICO_1_DESCRICAO}}</p>
+        </li>
+        <li>
+          <img src="assets/servico-2.webp" alt="{{SERVICO_2}} realizado pela {{NOME_DO_NEGOCIO}} em {{CIDADE}}" loading="lazy" width="400" height="300">
+          <h3>{{SERVICO_2}}</h3>
+          <p>{{SERVICO_2_DESCRICAO}}</p>
+        </li>
+        <li>
+          <img src="assets/servico-3.webp" alt="{{SERVICO_3}} realizado pela {{NOME_DO_NEGOCIO}} em {{CIDADE}}" loading="lazy" width="400" height="300">
+          <h3>{{SERVICO_3}}</h3>
+          <p>{{SERVICO_3_DESCRICAO}}</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- H2 adicional mencionando a cidade/bairro (Regra 4) -->
+    <section class="why-us" aria-labelledby="porque-titulo">
+      <h2 id="porque-titulo">Por que somos referência em {{SERVICO_PRINCIPAL}} em {{BAIRRO}}</h2>
+      <p>{{TEXTO_DIFERENCIAIS}}</p>
+    </section>
+
+    <section class="area-served" aria-labelledby="area-titulo">
+      <h2 id="area-titulo">Área de atendimento</h2>
+      <p>Atendemos {{BAIRRO}} e também {{BAIRRO_2}} e {{BAIRRO_3}}, em {{CIDADE}}.</p>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER: bloco de NAP idêntico em TODAS as páginas (Regra 1) ====== -->
+  <footer class="site-footer">
+    <address>
+      <strong>{{NOME_DO_NEGOCIO}}</strong><br>
+      {{ENDERECO_RUA_NUMERO}}, {{BAIRRO}} — {{CIDADE}}/{{ESTADO_SIGLA}}, {{CEP}}<br>
+      Tel: <a href="tel:+55{{TELEFONE_DIGITOS}}">{{TELEFONE_DISPLAY}}</a>
+    </address>
+    <p class="copyright">&copy; <span id="ano"></span> {{NOME_DO_NEGOCIO}}. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title/description PRÓPRIOS desta página — nunca copiar os da home (Regra 2) -->
+  <title>Contato | {{SERVICO_PRINCIPAL}} em {{BAIRRO}}, {{CIDADE}} | {{NOME_DO_NEGOCIO}}</title>
+  <meta name="description" content="Fale com a {{NOME_DO_NEGOCIO}} em {{BAIRRO}}, {{CIDADE}}. Endereço, telefone, horário de atendimento e mapa de localização.">
+  <link rel="canonical" href="https://{{DOMINIO}}/contato.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.ico">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">{{NOME_DO_NEGOCIO}}</a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html" aria-current="page">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero--simple">
+      <h1>Fale com a {{NOME_DO_NEGOCIO}} em {{BAIRRO}}, {{CIDADE}}</h1>
+      <p class="intro">
+        Estamos localizados em {{BAIRRO}}, {{CIDADE}}, e atendemos
+        {{HORARIO_RESUMIDO}}. Entre em contato pelo telefone, WhatsApp ou
+        venha nos visitar — veja o mapa abaixo.
+      </p>
+    </section>
+
+    <!-- ====== Mapa do Google incorporado (Regra 5) ====== -->
+    <section class="map-section" aria-labelledby="mapa-titulo">
+      <h2 id="mapa-titulo">Nossa localização em {{BAIRRO}}, {{CIDADE}}</h2>
+      <!-- Ideal: troque o "src" abaixo pelo embed REAL gerado em
+           Google Maps > buscar o endereço exato > Compartilhar > Incorporar um mapa.
+           Sem acesso a esse fluxo manual (ex: geração autônoma sem navegador),
+           use o formato funcional baseado no endereço (ver Regra 5 do SKILL.md):
+           https://www.google.com/maps?q=ENDERECO_URL_ENCODED&output=embed
+           Nunca publique com um src placeholder que não carrega. -->
+      <iframe
+        src="https://www.google.com/maps?q={{ENDERECO_URL_ENCODED}}&output=embed"
+        width="100%" height="450" style="border:0;" allowfullscreen=""
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa de localização — {{NOME_DO_NEGOCIO}}, {{BAIRRO}}, {{CIDADE}}">
+      </iframe>
+    </section>
+
+    <section class="contact-details" aria-labelledby="dados-titulo">
+      <h2 id="dados-titulo">Dados de contato</h2>
+      <!-- Mesmo bloco de NAP do footer/home — nunca reformular (Regra 1) -->
+      <address>
+        <strong>{{NOME_DO_NEGOCIO}}</strong><br>
+        {{ENDERECO_RUA_NUMERO}}, {{BAIRRO}} — {{CIDADE}}/{{ESTADO_SIGLA}}, {{CEP}}<br>
+        Tel: <a href="tel:+55{{TELEFONE_DIGITOS}}">{{TELEFONE_DISPLAY}}</a><br>
+        <!-- Só inclua a linha de e-mail se o usuário forneceu um e-mail real.
+             Nunca invente um endereço de e-mail para preencher a página. -->
+        E-mail: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+      </address>
+      <p><strong>Horário de funcionamento:</strong> {{HORARIO_COMPLETO}}</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <address>
+      <strong>{{NOME_DO_NEGOCIO}}</strong><br>
+      {{ENDERECO_RUA_NUMERO}}, {{BAIRRO}} — {{CIDADE}}/{{ESTADO_SIGLA}}, {{CEP}}<br>
+      Tel: <a href="tel:+55{{TELEFONE_DIGITOS}}">{{TELEFONE_DISPLAY}}</a>
+    </address>
+    <p class="copyright">&copy; <span id="ano"></span> {{NOME_DO_NEGOCIO}}. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
