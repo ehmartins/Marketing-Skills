@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.porticotelhados.com.br/sitemap.xml

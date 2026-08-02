@@ -1,0 +1,30 @@
+{
+  "dominio": "https://www.porticotelhados.com.br",
+  "bairro_principal": {
+    "slug": "brooklin",
+    "nome": "Brooklin",
+    "preposicao": "no"
+  },
+  "bairros": [
+    { "slug": "vila-mariana", "nome": "Vila Mariana", "preposicao": "em" },
+    { "slug": "moema", "nome": "Moema", "preposicao": "em" },
+    { "slug": "campo-belo", "nome": "Campo Belo", "preposicao": "em" },
+    { "slug": "itaim-bibi", "nome": "Itaim Bibi", "preposicao": "no" },
+    { "slug": "chacara-klabin", "nome": "Chácara Klabin", "preposicao": "na" },
+    { "slug": "saude", "nome": "Saúde", "preposicao": "na" },
+    { "slug": "cursino", "nome": "Cursino", "preposicao": "no" },
+    { "slug": "jabaquara", "nome": "Jabaquara", "preposicao": "no" },
+    { "slug": "santo-amaro", "nome": "Santo Amaro", "preposicao": "em" },
+    { "slug": "campo-grande", "nome": "Campo Grande", "preposicao": "em" },
+    { "slug": "interlagos", "nome": "Interlagos", "preposicao": "em" },
+    { "slug": "cidade-ademar", "nome": "Cidade Ademar", "preposicao": "na" },
+    { "slug": "socorro", "nome": "Socorro", "preposicao": "no" },
+    { "slug": "grajau", "nome": "Grajaú", "preposicao": "no" },
+    { "slug": "cidade-dutra", "nome": "Cidade Dutra", "preposicao": "na" },
+    { "slug": "capela-do-socorro", "nome": "Capela do Socorro", "preposicao": "em" },
+    { "slug": "vila-andrade", "nome": "Vila Andrade", "preposicao": "em" },
+    { "slug": "real-parque", "nome": "Real Parque", "preposicao": "no" },
+    { "slug": "morumbi", "nome": "Morumbi", "preposicao": "no" },
+    { "slug": "ibirapuera", "nome": "Ibirapuera", "preposicao": "no" }
+  ]
+}
