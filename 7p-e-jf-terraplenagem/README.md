@@ -35,10 +35,9 @@ O arquivo original já continha estes itens como placeholder — foram mantidos
 idênticos para não inventar dado novo, mas **não publique o site sem
 resolvê-los**:
 
-- [ ] **Telefone/WhatsApp**: `(11) 99999-9999` / `5511999999999` em todas as
-      páginas (header, hero, footer, botão flutuante, `tel:`/`wa.me`, e no
-      JSON-LD `telephone`) é um número de exemplo. Substitua pelo número real
-      em **todos os lugares** — é NAP, precisa ser idêntico em todo o site.
+- [x] **Telefone/WhatsApp**: atualizado para `(11) 94303-8944` /
+      `5511943038944` em todas as páginas (header, hero, footer, botão
+      flutuante, `tel:`/`wa.me`, e no JSON-LD `telephone`).
 - [ ] **Imagens**: as páginas referenciam `assets/img/logo.webp`,
       `assets/img/hero-bg.webp`, `assets/img/sobre-licenca.webp`,
       `assets/img/servicos-residuos.webp` e `assets/img/favicon.png` — nenhum
@@ -59,8 +58,7 @@ resolvê-los**:
 
 ## Checklist de deploy (Hostinger — FTP/hPanel)
 
-- [ ] NAP idêntico nas 4 páginas (nome, endereço, telefone) — já está, só
-      falta trocar o telefone placeholder acima.
+- [x] NAP idêntico nas 4 páginas (nome, endereço, telefone).
 - [ ] JSON-LD `LocalBusiness` (home) e `FAQPage` (contato) validados no
       [Rich Results Test do Google](https://search.google.com/test/rich-results).
 - [ ] Imagens reais no lugar dos placeholders em `assets/img/`.
