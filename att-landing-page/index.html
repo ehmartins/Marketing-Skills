@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATT Entulho SP | Descarte Legalizado com Baixa de CTR</title>
+  <meta name="description" content="Área de Transbordo e Triagem (ATT) de resíduos da construção civil em São Paulo. Descarte rápido, seguro e com emissão imediata de CTR." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chumbo: {
+              900: '#161a18',
+              800: '#1e2321',
+              700: '#2a2f2c',
+            },
+            verde: {
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Phosphor Icons via CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    /* Textura sutil de "obra" no fundo do hero */
+    .hero-texture {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(34,197,94,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(34,197,94,0.08) 0%, transparent 45%);
+    }
+    .whatsapp-pulse {
+      animation: pulse-green 2.2s infinite;
+    }
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+  </style>
+</head>
+
+<body class="bg-chumbo-900 text-gray-200 antialiased">
+
+  <!-- =========================================
+       1. HEADER
+       ========================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-chumbo-900/90 backdrop-blur-sm border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+      <!-- LOGO: troque o texto abaixo pela tag <img src="sua-logo.png" ...> se tiver arquivo de logo -->
+      <a href="#topo" class="flex items-center gap-2">
+        <i class="ph-fill ph-recycle text-verde-500 text-3xl"></i>
+        <span class="text-white font-extrabold text-lg sm:text-xl tracking-tight">
+          ATT <span class="text-verde-500">Entulho</span> SP
+        </span>
+      </a>
+
+      <!-- Botão WhatsApp do header: substitua o número no href abaixo -->
+      <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Estou%20com%20o%20caminh%C3%A3o%20e%20preciso%20descarregar%20entulho."
+         target="_blank" rel="noopener noreferrer"
+         class="flex items-center gap-2 bg-verde-600 hover:bg-verde-500 transition-colors text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full shadow-lg shadow-verde-900/30">
+        <i class="ph-fill ph-whatsapp-logo text-lg sm:text-xl"></i>
+        <span class="hidden sm:inline">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Espaçador para compensar header fixo -->
+  <div id="topo" class="h-16"></div>
+
+  <!-- =========================================
+       2. HERO SECTION
+       ========================================= -->
+  <section class="hero-texture relative overflow-hidden bg-chumbo-900 pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+
+        <span class="inline-flex items-center gap-2 bg-verde-500/10 border border-verde-500/30 text-verde-400 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-5">
+          <i class="ph-fill ph-map-pin-line"></i>
+          Freguesia do Ó / Limão — São Paulo, SP
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
+          Descarte seu Entulho em Local
+          <span class="text-verde-500">Licenciado</span> com Baixa de CTR.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-xl text-gray-400 max-w-2xl">
+          Área de Transbordo e Triagem (ATT) rápida, sem burocracia e com acesso fácil
+          para caminhões pesados em São Paulo.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <!-- CTA principal: substitua o número/mensagem pelo real -->
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Estou%20a%20caminho%20e%20quero%20confirmar%20o%20descarte%20de%20entulho."
+             target="_blank" rel="noopener noreferrer"
+             class="whatsapp-pulse inline-flex items-center justify-center gap-3 bg-verde-600 hover:bg-verde-500 transition-colors text-white font-bold text-base sm:text-lg px-6 py-4 rounded-xl shadow-xl shadow-verde-900/40">
+            <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+            Falar com a Balança (WhatsApp)
+          </a>
+
+          <a href="#localizacao"
+             class="inline-flex items-center justify-center gap-2 border border-white/15 hover:border-verde-500/50 text-gray-200 font-semibold text-base px-6 py-4 rounded-xl transition-colors">
+            <i class="ph ph-map-trifold text-xl"></i>
+            Ver Localização
+          </a>
+        </div>
+
+        <!-- Selo de confiança rápido -->
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-gray-400">
+          <div class="flex items-center gap-2">
+            <i class="ph-fill ph-check-circle text-verde-500 text-lg"></i>
+            Licenciamento Ambiental Ativo
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="ph-fill ph-clock text-verde-500 text-lg"></i>
+            Atendimento ágil, sem fila
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. DIFERENCIAIS
+       ========================================= -->
+  <section class="bg-chumbo-800 py-16 sm:py-20 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Por que descarregar com a gente</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg">
+          Feito para quem não pode perder tempo nem correr risco jurídico.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Card 1 -->
+        <div class="bg-chumbo-900 border border-white/5 rounded-2xl p-6 hover:border-verde-500/40 transition-colors">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-verde-500/10 mb-4">
+            <i class="ph-fill ph-file-text text-verde-500 text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-1">Emissão de CTR imediata</h3>
+          <p class="text-gray-400 text-sm">Baixa do Controle de Transporte de Resíduos na hora, direto no local.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-chumbo-900 border border-white/5 rounded-2xl p-6 hover:border-verde-500/40 transition-colors">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-verde-500/10 mb-4">
+            <i class="ph-fill ph-truck text-verde-500 text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-1">Acesso pavimentado</h3>
+          <p class="text-gray-400 text-sm">Pátio todo pavimentado. Caminhão pesado entra, descarrega e sai sem atolar.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-chumbo-900 border border-white/5 rounded-2xl p-6 hover:border-verde-500/40 transition-colors">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-verde-500/10 mb-4">
+            <i class="ph-fill ph-scales text-verde-500 text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-1">Balança rodoviária calibrada</h3>
+          <p class="text-gray-400 text-sm">Pesagem precisa e auditada, com ticket de pesagem para sua segurança.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-chumbo-900 border border-white/5 rounded-2xl p-6 hover:border-verde-500/40 transition-colors">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-verde-500/10 mb-4">
+            <i class="ph-fill ph-leaf text-verde-500 text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-1">100% regularizado</h3>
+          <p class="text-gray-400 text-sm">Licenciamento ambiental em dia. Descarte sem dor de cabeça e sem multa.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       4. RESÍDUOS QUE ACEITAMOS
+       ========================================= -->
+  <section class="bg-chumbo-900 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Resíduos que aceitamos</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg">
+          Classificação conforme Resolução CONAMA 307. Na dúvida, chame no WhatsApp e confirme antes de vir.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="flex items-start gap-4 bg-chumbo-800 border border-white/5 rounded-2xl p-5">
+          <i class="ph-fill ph-buildings text-verde-500 text-3xl shrink-0"></i>
+          <div>
+            <h3 class="text-white font-bold">Classe A</h3>
+            <p class="text-gray-400 text-sm mt-1">Concreto, alvenaria, argamassa, cerâmica e demolição em geral.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-chumbo-800 border border-white/5 rounded-2xl p-5">
+          <i class="ph-fill ph-package text-verde-500 text-3xl shrink-0"></i>
+          <div>
+            <h3 class="text-white font-bold">Classe B</h3>
+            <p class="text-gray-400 text-sm mt-1">Madeira, plástico, papelão, metais e vidros recicláveis.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-chumbo-800 border border-white/5 rounded-2xl p-5">
+          <i class="ph-fill ph-warning-circle text-verde-500 text-3xl shrink-0"></i>
+          <div>
+            <h3 class="text-white font-bold">Classe II A e II B</h3>
+            <p class="text-gray-400 text-sm mt-1">Resíduos não inertes e não perigosos, conforme laudo técnico.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-chumbo-800 border border-white/5 rounded-2xl p-5">
+          <i class="ph-fill ph-mountains text-verde-500 text-3xl shrink-0"></i>
+          <div>
+            <h3 class="text-white font-bold">Solos de Terraplenagem</h3>
+            <p class="text-gray-400 text-sm mt-1">Terra e materiais de escavação/terraplenagem de obras.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-chumbo-800 border border-white/5 rounded-2xl p-5">
+          <i class="ph-fill ph-trash text-verde-500 text-3xl shrink-0"></i>
+          <div>
+            <h3 class="text-white font-bold">Rejeitos e Resíduo de Varrição</h3>
+            <p class="text-gray-400 text-sm mt-1">Materiais sem possibilidade de reaproveitamento e varrição de obra.</p>
+          </div>
+        </div>
+
+        <!-- Card extra de CTA dentro da grid -->
+        <div class="flex items-center justify-center bg-verde-600/10 border border-verde-500/30 rounded-2xl p-5">
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20tipo%20de%20res%C3%ADduo%20que%20posso%20descartar."
+             target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 text-verde-400 font-bold text-sm hover:text-verde-300">
+            <i class="ph-fill ph-question text-xl"></i>
+            Ficou com dúvida? Fale com a gente
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. LOCALIZAÇÃO E HORÁRIO
+       ========================================= -->
+  <section id="localizacao" class="bg-chumbo-800 py-16 sm:py-20 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Localização e Horário</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg">
+          Estamos estrategicamente localizados para facilitar o seu frete.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-stretch">
+
+        <!-- Mapa: 3 colunas -->
+        <div class="lg:col-span-3 rounded-2xl overflow-hidden border border-white/10 min-h-[320px]">
+          <!--
+            SUBSTITUA o "src" abaixo pelo link real do Google Maps (Compartilhar > Incorporar um mapa > copiar o valor do src).
+            O link abaixo é apenas um placeholder genérico da região da Freguesia do Ó / Limão, SP.
+          -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14634.0!2d-46.7050!3d-23.4950!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDI5JzQ2LjAiUyA0NsKwNDInMTguMCJX!5e0!3m2!1spt-BR!2sbr!4v0000000000000"
+            width="100%" height="100%" style="border:0; min-height:320px;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Mapa de localização da ATT"></iframe>
+        </div>
+
+        <!-- Informações: 2 colunas -->
+        <div class="lg:col-span-2 flex flex-col gap-5">
+
+          <div class="bg-chumbo-900 border border-white/5 rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <i class="ph-fill ph-clock-afternoon text-verde-500 text-2xl"></i>
+              <h3 class="text-white font-bold text-lg">Horário de Funcionamento</h3>
+            </div>
+            <!-- Ajuste os horários reais abaixo -->
+            <ul class="text-gray-300 text-sm space-y-1">
+              <li class="flex justify-between border-b border-white/5 pb-1">
+                <span>Segunda a Sexta</span>
+                <span class="font-semibold text-verde-400">07h às 17h</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-1">
+                <span>Sábado</span>
+                <span class="font-semibold text-verde-400">07h às 12h</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Domingo</span>
+                <span class="font-semibold text-gray-500">Fechado</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-chumbo-900 border border-white/5 rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <i class="ph-fill ph-map-pin text-verde-500 text-2xl"></i>
+              <h3 class="text-white font-bold text-lg">Endereço</h3>
+            </div>
+            <!-- Substitua pelo endereço completo real -->
+            <p class="text-gray-300 text-sm">
+              Rua Exemplo, 000 — Freguesia do Ó / Limão<br>
+              São Paulo - SP, CEP 00000-000
+            </p>
+          </div>
+
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20confirmar%20o%20endere%C3%A7o%20e%20hor%C3%A1rio%20para%20descarregar."
+             target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-center gap-2 bg-verde-600 hover:bg-verde-500 transition-colors text-white font-bold text-base px-6 py-4 rounded-xl">
+            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+            Confirmar Chegada pelo WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. FOOTER
+       ========================================= -->
+  <footer class="bg-chumbo-900 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row justify-between gap-8 border-b border-white/5 pb-8">
+
+        <div class="max-w-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="ph-fill ph-recycle text-verde-500 text-2xl"></i>
+            <span class="text-white font-extrabold text-lg">ATT Entulho SP</span>
+          </div>
+          <p class="text-gray-500 text-sm">
+            Área de Transbordo e Triagem de resíduos da construção civil, licenciada e pronta para
+            atender caminhões pesados com agilidade.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 text-sm text-gray-400">
+          <!-- Substitua pelos dados reais da empresa -->
+          <p class="flex items-center gap-2">
+            <i class="ph ph-map-pin text-verde-500"></i>
+            Rua Exemplo, 000 — Freguesia do Ó / Limão, São Paulo - SP, CEP 00000-000
+          </p>
+          <p class="flex items-center gap-2">
+            <i class="ph ph-identification-card text-verde-500"></i>
+            CNPJ: 00.000.000/0001-00
+          </p>
+          <p class="flex items-center gap-2">
+            <i class="ph ph-envelope-simple text-verde-500"></i>
+            contato@attentulhosp.com.br
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-gray-600 text-xs mt-6">
+        &copy; <span id="ano-atual"></span> ATT Entulho SP. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       7. BOTÃO FLUTUANTE DE WHATSAPP
+       ========================================= -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20descarregar%20entulho."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Falar no WhatsApp"
+     class="whatsapp-pulse fixed bottom-5 right-5 z-50 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-verde-500 hover:bg-verde-400 rounded-full shadow-2xl shadow-black/40 transition-transform hover:scale-105">
+    <i class="ph-fill ph-whatsapp-logo text-white text-3xl sm:text-4xl"></i>
+  </a>
+
+  <script>
+    document.getElementById('ano-atual').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
